@@ -5,9 +5,7 @@ from argparse import ArgumentParser
 
 ENTER = "\n"
 
-
 def get_windows():
-
     command = "swaymsg -t get_tree"
     process = subprocess.Popen(
         command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE
@@ -67,7 +65,6 @@ def build_wofi_string(windows):
 
 # Executes wofi with the given input string
 def show_wofi(windows):
-
     command = 'wofi -c ~/.config/wofi/menu -s ~/.config/wofi/style.css -p "Windows: " -d -i --hide-scroll'
 
     process = subprocess.Popen(
@@ -100,20 +97,13 @@ def switch_window(id):
 
 # Entry point
 if __name__ == "__main__":
-
     parser = ArgumentParser(description="Wofi based window switcher")
-
     windows = get_windows()
-
     parsed_windows = parse_windows(windows)
-
     wofi_string = build_wofi_string(parsed_windows)
-
     selected = show_wofi(wofi_string)
 
     # Otherwise no point in running
     if selected:
-
         selected_id = parse_id(windows, parsed_windows, selected)
-
         switch_window(selected_id)

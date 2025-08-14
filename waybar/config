@@ -23,12 +23,10 @@
         "pulseaudio",
         "custom/keyboard-layout",
         "battery",
-        //"custom/PBPbattery",
         "backlight#icon",
         "backlight#value",
         "clock",
         "tray",
-        //"custom/weather",
         "custom/power",
     ],
 
